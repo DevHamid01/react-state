@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    @apply bg-gray-100 text-gray-800;
+  }
+
+  /* Buttons: restore an accessible, neutral default */
+  button {
+    @apply px-4 py-2 rounded-md bg-white text-gray-800 border border-gray-300 text-sm font-medium shadow-sm hover:bg-gray-50 transition;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  /* Form controls: inputs, textareas and selects */
+  input,
+  textarea,
+  select {
+    @apply  rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus-visible:ring-offset-2;
+  }
+
+
+  fieldset {
+    @apply border-0 p-0 m-0;
+  }
+
+  /* Remove default clear/search decorations where needed */
+  input::-ms-clear,
+  input::-ms-reveal,
+  input::-webkit-search-decoration,
+  input::-webkit-search-cancel-button,
+  input::-webkit-search-results-button,
+  input::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+main {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background-color: white;
+    width: 200px;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    height: 350px;
+}
+
+.card .avatar {
+    width: 100%;
+    padding: 10%;
+    padding-bottom: 0;
+}
+
+.card .name {
+    margin-block: 13px;
+    color: #333333;
+}
+
+.card .info {
+    padding: 10px;
+}
+
+.card .favorite {
+    width: 25px;
+    cursor: pointer;
+}
+
+.card .contact {
+    font-size: 0.75rem;
+    color: gray;
+    margin-block: 7px;
+}
+
+.card .favorite-button {
+    border: none;
+    background: transparent;
+}
+
+.card .favorite-button:active {
+    transform: none;
+    box-shadow: none;
+}
+
+@layer utilities {
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .animate-container {
+    animation: fade-in 420ms cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .animate-item {
+    animation: pop 360ms cubic-bezier(.2,.8,.2,1) both;
+  }
+}
